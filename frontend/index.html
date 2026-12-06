@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWL Mastery — IELTS 7.0 Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">AWL</div>
+        <div class="brand-text">
+          <div class="brand-title">AWL Mastery</div>
+          <div class="brand-sub">IELTS 7.0+ Command</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Tổng quan</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">🗂️</span>
+          <span>Học Flashcard</span>
+          <span class="nav-badge" id="navDueBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="ai-quiz">
+          <span class="nav-icon">✨</span>
+          <span>Luyện tập AI</span>
+        </button>
+        <button class="nav-item" data-view="tracker">
+          <span class="nav-icon">🔥</span>
+          <span>Daily Tracker & 570 từ</span>
+        </button>
+        <button class="nav-item" data-view="roadmap">
+          <span class="nav-icon">🎯</span>
+          <span>Mục tiêu IELTS 7.0</span>
+        </button>
+        <button class="nav-item" data-view="resources">
+          <span class="nav-icon">📚</span>
+          <span>Kho tài liệu & Đề thi</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-goal-card" id="sidebarGoalCard">
+          <div class="mini-goal-top">
+            <span>Hôm nay (3 từ/ngày)</span>
+            <strong id="sidebarGoalRatio">0/3</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="sidebarGoalBar" style="width: 0%"></div>
+          </div>
+          <div class="mini-goal-meta" id="sidebarStreakText">Streak: 0 ngày</div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="btn-ghost-sm" id="themeToggleBtn" title="Chuyển sáng / tối">🌙 Giao diện tối</button>
+          <button class="btn-ghost-sm" id="openSettingsBtn">⚙️ Cài đặt</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main workspace -->
+    <div class="main-area">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Tổng quan học tập</h1>
+            <p class="page-subtitle" id="pageSubtitle">Academic Word List (570 từ) & Lộ trình IELTS 7.0+</p>
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <div class="pill-chip exam-pill" id="headerExamCountdown">🎯 IELTS 7.0+ · -- ngày</div>
+          <div class="notif-wrapper">
+            <button class="icon-btn" id="notifBellBtn" title="Thông báo nhắc học & Spaced Repetition">
+              <span>🔔</span>
+              <span class="notif-dot" id="notifBadgeCount" hidden>0</span>
+            </button>
+            <div class="notif-popover" id="notifPopover" hidden>
+              <div class="notif-header">
+                <strong>Nhắc nhở & Spaced Repetition</strong>
+                <button class="btn-link" id="enableBrowserNotifBtn">Bật thông báo OS</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+              <div class="notif-footer">
+                <button class="btn-xs" id="testChimeBtn">🔊 Thử chuông</button>
+                <button class="btn-xs" id="openNotifSettingsBtn">Cài giờ nhắc</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary-sm" id="quickStudyBtn">Học ngay</button>
+        </div>
+      </header>
+
+      <main class="view-container" id="viewContainer">
+        <!-- Dynamic view content rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>⚙️ Cài đặt hệ thống & Tích hợp</h2>
+        <button class="icon-btn" id="closeSettingsBtn">✕</button>
+      </div>
+      <form id="settingsForm" class="modal-body form-stack">
+        <div class="form-row-2">
+          <label class="field">
+            <span>Tên người học</span>
+            <input type="text" id="setUserName" placeholder="Nhân Trần" />
+          </label>
+          <label class="field">
+            <span>Mục tiêu từ mới mỗi ngày</span>
+            <input type="number" id="setDailyGoal" min="1" max="50" value="3" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Ngày thi IELTS dự kiến</span>
+            <input type="date" id="setExamDate" />
+          </label>
+          <label class="field">
+            <span>Khung giờ nhắc ôn tập (cách nhau dấu phẩy)</span>
+            <input type="text" id="setReminderTimes" placeholder="19:30, 21:30, 13:30" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="checkbox-field">
+            <input type="checkbox" id="setNotifEnabled" checked />
+            <span>Bật thông báo Spaced Repetition tự động</span>
+          </label>
+          <label class="checkbox-field">
+            <input type="checkbox" id="setSoundEnabled" checked />
+            <span>Bật âm thanh nhắc nhở nhẹ nhàng</span>
+          </label>
+        </div>
+
+        <hr class="divider" />
+
+        <label class="field">
+          <span>Gemini API Key (Model: <code>gemini-4-hydrogen</code>)</span>
+          <input type="password" id="setGeminiKey" placeholder="Dán GEMINI_API_KEY của bạn (để trống nếu giữ nguyên)" />
+          <small class="field-hint" id="geminiKeyStatusHint">Chưa có key — hệ thống đang dùng Smart Quiz Offline.</small>
+        </label>
+
+        <label class="field">
+          <span>Google Sheets Spreadsheet ID (để đồng bộ trực tiếp)</span>
+          <div class="input-with-btn">
+            <input type="text" id="setSheetsId" placeholder="Dán ID hoặc URL Google Sheet của bạn..." />
+            <button type="button" class="btn-secondary-sm" id="syncSheetsNowBtn">Đồng bộ ngay</button>
+          </div>
+          <small class="field-hint">Hoặc tải trực tiếp file CSV từ mục Daily Tracker để mở trên Google Sheets.</small>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" id="cancelSettingsBtn">Hủy</button>
+          <button type="submit" class="btn-primary">Lưu cài đặt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

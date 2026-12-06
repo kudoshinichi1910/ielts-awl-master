@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/awl.db
+data/awl.db-shm
+data/awl.db-wal
+data/sources/cal_events.json
+data/sources/roadmap_ielts.md
+dist/
